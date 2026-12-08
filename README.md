@@ -1,6 +1,6 @@
 # Starfield Bug-Fix Patches Compared
 
-This page compares the two community bug-fix patches for Starfield, the Unofficial Starfield Patch 1.1.0 and the Starfield Community Patch 1.0.0, fix by fix. It says what every fix changes, what each patch breaks on game version 1.16.244, which changes are matters of taste, and what that means for PC, Xbox and PlayStation 5 players.
+This page compares the two community bug-fix patches for Starfield, the Unofficial Starfield Patch 1.1.0 and the Starfield Community Patch 1.0.0, fix by fix. It says what every fix changes and where a patch's older copies of records now undo later changes to game version 1.16.244. It also marks which changes are matters of taste and explains what that means for PC, Xbox and PlayStation 5 players.
 
 **View it here:** https://taosecurity.github.io/starfield-bug-fix-patches/
 
@@ -17,7 +17,8 @@ Say you want to know whether to install one of the patches on Xbox.
 ## What's on the page
 
 - A short answer for each patch, and a guide to deciding.
-- Pros and cons, and what each patch breaks on the current game, each with the evidence behind it.
+- Pros and cons, and what each patch breaks on the current game, each with the evidence behind it and a command to repeat the check.
+- Download links for both patches and the exact files checked.
 - The most significant fixes in the Unofficial Patch, in our own words.
 - A table of judgment calls: changes that are a matter of taste rather than clear bugs.
 - Every entry in each patch's version history or changelog, with whether the plugin still holds the record it names.
@@ -37,7 +38,7 @@ Open an issue that names the entry or section and says what is wrong: https://gi
 
 Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.com/@RichardBejtlich) made this page. More Starfield tools and references are on the [Richard Presents Development Hub](https://taosecurity.github.io/).
 
-The Unofficial Starfield Patch is by the Unofficial Patch Project Team. The page quotes shortened entries from its version history, with credit. The Starfield Community Patch is by the Starfield Community Patch Team, and its changelog is under the MIT license. This page shares no patch files and no game files.
+The Unofficial Starfield Patch is by the Unofficial Patch Project Team. The page quotes shortened entries from its version history, with credit. The Starfield Community Patch is by the Starfield Community Patch Team, and its changelog is under the MIT license. The page keeps each fix contributor's name and shows the full MIT notice. This page shares no patch files and no game files.
 
 This is an unofficial page, not made or endorsed by Bethesda or by either patch team. Starfield is a trademark of ZeniMax Media.
 
