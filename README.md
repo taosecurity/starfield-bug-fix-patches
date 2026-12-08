@@ -19,6 +19,8 @@ Say you want to know whether to install one of the patches on Xbox.
 - A short answer for each patch, and a guide to deciding.
 - Pros and cons, and what each patch breaks on the current game, each with the evidence behind it and a command to repeat the check.
 - Download links for both patches and the exact files checked.
+- Why players may want small stand-alone fixes instead of, or alongside, a big patch, with five examples.
+- The Unofficial Shattered Space Patch and the Unofficial Terran Armada Patch, with every entry checked and a verdict for each.
 - The most significant fixes in the Unofficial Patch, in our own words.
 - A table of judgment calls: changes that are a matter of taste rather than clear bugs.
 - Every entry in each patch's version history or changelog, with whether the plugin still holds the record it names.
