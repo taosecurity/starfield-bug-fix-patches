@@ -131,6 +131,9 @@ section.cat th, section.cat td { text-align: left; vertical-align: top; padding:
 .yes { --h: 150; } .no { --h: 0; } .maybe { --h: 45; }
 figure.diagram { margin: 8px 0 0; }
 figure.diagram svg { width: 100%; height: auto; display: block; }
+/* on a phone the diagram keeps a readable size and scrolls sideways inside its own box */
+figure.diagram .dscroll { overflow-x: auto; max-width: 100%; contain: inline-size; }
+@media (max-width: 700px) { figure.diagram svg { min-width: 640px; } }
 figure.diagram figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 .d-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
 .d-good { fill: hsl(150 45% 50% / .22); stroke: hsl(150 40% 40%); stroke-width: 1.5; }
@@ -207,6 +210,7 @@ details.ev p { margin: 4px 0 0; }
   <h2>How to decide</h2>
   <p>The diagram below shows the decision. Start at the top and follow your answers.</p>
   <figure class="diagram">
+    <div class="dscroll">
     <svg viewBox="0 0 900 330" role="img" aria-labelledby="dtitle ddesc">
       <title id="dtitle">The decision about installing a bug-fix patch.</title>
       <desc id="ddesc">If you do not want fixes beyond Bethesda's, play without a patch. If you do, install the Unofficial Starfield Patch when your platform offers it. Otherwise play without a patch.</desc>
@@ -231,6 +235,7 @@ details.ev p { margin: 4px 0 0; }
       <text class="d-text" x="765" y="278" text-anchor="middle">Install it and load it</text>
       <text class="d-small" x="765" y="298" text-anchor="middle">right after the official files.</text>
     </svg>
+    </div>
     <figcaption>The Unofficial Starfield Patch's release post lists PC, Xbox and PlayStation. Most players therefore land on the green box. If you own Shattered Space or Terran Armada, add the same team's patch for each one right after it.</figcaption>
   </figure>
 </section>
@@ -285,7 +290,7 @@ details.ev p { margin: 4px 0 0; }
 
 <section id="breaks" class="cat" style="--h: 0">
   <h2>What each one breaks</h2>
-  <p>Each row says how it was found. "Proven" means a record or script comparison against the 1.16.244 game files shows it. Each Evidence box names the records and a command that repeats the check, and xEdit (SF1Edit) can show the same records. Nothing here was tested in a running game, so the effect column says what is likely.</p>
+  <p>Each row says how it was found. "Proven" means a record or script comparison against the 1.16.244 game files shows it. Each Evidence box names the records and a command that repeats the check, and xEdit (SF1Edit) can show the same records. The commands need <a href="https://github.com/taosecurity/sf-mod-check">sf-mod-check</a> (its page says how to install it), a Starfield install on PC and the patch's plugin in the game's Data folder. Nothing here was tested in a running game, so the effect column says what is likely.</p>
   <p>Any patch's copy of a record is a snapshot of the game when the patch was made. When Bethesda later changes that record, the older copy still wins and quietly puts the old version back until the patch is updated. That is what the first three rows describe. It is the upkeep every bug-fix patch faces, and the Community Patch kept up with it while it was active.</p>
   <div class="wide"><table>
     <tr><th>Patch</th><th>What it breaks</th><th>How it was found</th><th>Likely effect in game</th></tr>
