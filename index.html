@@ -6,36 +6,6 @@
 <title>Starfield Bug-Fix Patches Compared</title>
 <meta name="description" content="Should you install the Unofficial Starfield Patch, the Starfield Community Patch, or neither? A fix-by-fix comparison for PC, Xbox and PlayStation 5 players.">
 <style>
-/* ==========================================================================================
-   house style: house.css (2026-11-29)
-   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
-   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
-   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
-   Keep every comment in this file free of private names, paths and commit hashes: the blocks
-   below are copied, comments and all, into public pages.
-
-   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
-   link to this file. Each block below says which class names and ids the page must use.
-
-   Blocks, in order:
-     1. Theme variables (light, dark by system setting, dark by data-theme)
-     2. Base (box sizing, body text, links, headings, [hidden])
-     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
-     4. Header (header#top, .eyebrow, h1, .lede, .byline)
-     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
-     7. Footer
-     8. Narrow screens (the menu becomes a row of chips)
-     9. Smooth scrolling (only when the reader allows motion)
-   ========================================================================================== */
-
-
-/* ---- 1. Theme variables ------------------------------------------------------------------
-   Names used by every block below. Light is the default; dark follows the system setting
-   unless the page sets data-theme="light", and data-theme="dark" forces dark.
-   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
-   --tint-th-* (table heads and code inside panels) is from the worked-example template that
-   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
 :root {
   --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
   --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
@@ -52,10 +22,6 @@
   --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
 
 
-/* ---- 2. Base ------------------------------------------------------------------------------
-   Body text is 15px with a line height of 1.6. There are no width caps on text.
-   [hidden] must win over "header, section { display: grid }" below, or sections that a search
-   hides stay on screen (the reference lists found this; keep it on any page that filters). */
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
@@ -68,26 +34,6 @@ p { margin: 0; }
 li::marker { color: var(--muted); }
 
 
-/* ---- 3. Layout and menu --------------------------------------------------------------------
-   Markup:
-     <div class="layout">
-       <nav class="toc" aria-label="Sections"><ul>
-         <li><a class="sec" href="#top">Top</a></li>
-         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
-         <li class="grp">Group label</li>
-         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
-         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
-       </ul></nav>
-       <main> header#top, sections, footer </main>
-     </div>
-   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
-   - .active is set by spy.js on the link of the section in view (with aria-current="location").
-   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
-   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
-   - main keeps the 100rem maximum the pages already have.
-   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
-     reference lists use 76px) and then sets data-spy-line on the menu larger than every
-     scroll-margin-top the page has, the narrow-screen ones included. */
 .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
 .toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
   padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
@@ -103,29 +49,18 @@ li::marker { color: var(--muted); }
 .toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
 .toc a.active:hover { background: rgba(255,255,255,.18); }
 .toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
-/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
 .toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
 main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
   padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
 
 
-/* ---- 4. Header -----------------------------------------------------------------------------
-   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
-   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
 header p { color: var(--muted); }
 .eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
 .lede { font-size: 16px; }
 .byline { font-size: 14px; }
 
 
-/* ---- 5. Panels -----------------------------------------------------------------------------
-   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
-   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
-   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
-   The table and code lines are the worked-example template's tints, for small
-   tables and code inside an explainer panel; leave them out if a page has neither.
-   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
 section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
   border-radius: 14px; padding: 16px 18px 18px; }
 section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
@@ -138,20 +73,6 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. Richard is modding and What's new ---------------------------------------------------
-   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
-   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
-   Markup (word for word on every page):
-   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
-     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
-     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
-   What's new: right after the Richard is modding panel, which itself comes right after the
-   header (after the stat tiles where a page has them). A warm panel, hue 25,
-   with the heading inside it; items newest first, each starting with a bold date.
-   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
-     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
-   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
-   .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
 section.mods { --h: 350; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
@@ -159,17 +80,9 @@ section.mods { --h: 350; }
 :root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
-/* ---- 7. Footer -----------------------------------------------------------------------------
-   Centered, 12px, muted, with a top border; three <p> lines:
-   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
-   link to the page's source repo. The exact wording is in the style guide. */
 footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
 
 
-/* ---- 8. Narrow screens ---------------------------------------------------------------------
-   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
-   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
-   that starts a new row of chips. The 28px phone title is the sister sites'. */
 @media (max-width: 860px) {
   .layout { display: block; }
   .toc { position: static; height: auto; padding: 14px 16px; }
@@ -182,7 +95,6 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
 }
 
 
-/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Page styles: data frames, filter bars, kind labels and the diagram. */
@@ -441,7 +353,7 @@ details.ev p { margin: 4px 0 0; }
   <h2>Unofficial Starfield Patch: every entry</h2>
   <p>These are the entries in the patch's own version history, newest first, for versions 1.0.0 to 1.1.0. Kinds: Fix 112, Housekeeping 16, Bethesda fixed it 11, Judgment call 9, Upkeep 9, Text 7. "In the file?" means a record or file the entry names is in the 1.1.0 plugin or its archive. "Note, not a fix" marks an entry about the patch itself, such as a file rename. "Changed, but not as described" marks an edit that is in the file but doesn't do what its entry says. Every entry the automatic matching couldn't place was checked by hand, and its Notes start with "Checked by hand" and give the evidence. "Other patch: yes" under "In the file?" means the Community Patch also edits a record the entry names, which is a sign of overlap rather than proof of the same fix.</p>
   <div class="bar" data-table="usfp-table">
-    <input type="search" placeholder="Search the Unofficial Patch entries" aria-label="Search the Unofficial Patch entries">
+    <input type="search" placeholder="Search the Unofficial Patch entries and evidence" aria-label="Search the Unofficial Patch entries and evidence">
     <label>Kind <select data-filter="kind"><option value="">All</option><option>Fix</option><option>Judgment call</option><option>Text</option><option>Housekeeping</option><option>Upkeep</option><option>Bethesda fixed it</option></select></label>
     <label>In the file? <select data-filter="status"><option value="">All</option><option>In the file</option><option>Removed (official fix)</option><option>Note, not a fix</option><option>Changed, but not as described</option></select></label>
     <span class="shown" aria-live="polite"></span>
@@ -621,7 +533,7 @@ details.ev p { margin: 4px 0 0; }
   <h2>Starfield Community Patch: every entry</h2>
   <p>These are the entries in the patch's own changelog, newest first, for versions 0.0.1 to 1.0.0. Kinds: Fix 264, Text 98, Upkeep 48, Removed later 22, Judgment call 21, Housekeeping 13. 61 fixes are not in the 1.0.0 file. "Removed later" means a later changelog entry took the fix out. "Dropped (the game fixed it)" means the fix is gone without a changelog note and today's game already has it. "Dropped without a note" means the fix is gone without a changelog note and the game may still have the bug. "Not in this download (translation)" marks a fix to German, Polish or Italian text. This English-only file can't carry such fixes. Every entry the automatic matching couldn't place was checked by hand, and its Notes start with "Checked by hand" and give the evidence. "Other patch: yes" means the Unofficial Patch also edits a record the entry names.</p>
   <div class="bar" data-table="scp-table">
-    <input type="search" placeholder="Search the Community Patch entries" aria-label="Search the Community Patch entries">
+    <input type="search" placeholder="Search the Community Patch entries and evidence" aria-label="Search the Community Patch entries and evidence">
     <label>Kind <select data-filter="kind"><option value="">All</option><option>Fix</option><option>Judgment call</option><option>Text</option><option>Housekeeping</option><option>Upkeep</option><option>Removed later</option></select></label>
     <label>In the file? <select data-filter="status"><option value="">All</option><option>In the file</option><option>Removed later</option><option>Note about a removal</option><option>Not in this download (translation)</option><option>Note, not a fix</option><option>Dropped (the game fixed it)</option><option>Dropped without a note</option></select></label>
     <span class="shown" aria-live="polite"></span>
@@ -1124,14 +1036,16 @@ details.ev p { margin: 4px 0 0; }
     var table = document.getElementById(bar.getAttribute('data-table'));
     if (!table) return;
     var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    // each row's text, lowercased once (the Evidence folds are included, so the placeholder says so)
+    var text = rows.map(function (tr) { return tr.textContent.toLowerCase(); });
     var box = bar.querySelector('input[type=search]');
     var selects = bar.querySelectorAll('select[data-filter]');
     var shown = bar.querySelector('.shown');
     function apply() {
       var q = box.value.trim().toLowerCase();
       var n = 0;
-      rows.forEach(function (tr) {
-        var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+      rows.forEach(function (tr, i) {
+        var ok = !q || text[i].indexOf(q) !== -1;
         selects.forEach(function (s) {
           if (ok && s.value && tr.getAttribute('data-' + s.getAttribute('data-filter')) !== s.value) ok = false;
         });
@@ -1147,25 +1061,8 @@ details.ev p { margin: 4px 0 0; }
 })();
 </script>
 <script>
-/* Menu highlight (2026-11-29)
-   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
-   it has no dependencies and changes nothing but the links' "active" class and aria-current.
-
-   Settings, as attributes on the menu element (all optional):
-     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
-                           a.sec so the indented card links never light up.
-     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
-                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
-                           menu click always lights the section it jumped to.
-   The menu element is the first element with a data-spy attribute, or else the first .toc.
-
-   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
-   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
-   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
-   rarely needs it. */
 (function () {
   'use strict';
-  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   function start() {
     var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
@@ -1174,14 +1071,13 @@ details.ev p { margin: 4px 0 0; }
     var line = parseFloat(menu.getAttribute('data-spy-line'));
     if (!(line >= 0)) line = 100;
     var found;
-    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
-
-    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }
+    function byId(raw) {
       var el = document.getElementById(raw);
       if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
       return el;
     }
-    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    var pairs = [], targets = [];
     found.forEach(function (a) {
       var href = a.getAttribute('href') || '';
       if (href.charAt(0) !== '#' || href.length < 2) return;
@@ -1191,13 +1087,8 @@ details.ev p { margin: 4px 0 0; }
       if (targets.indexOf(t) < 0) targets.push(t);
     });
     if (!targets.length) return;
-    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
-
-    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
     function shown(t) { return t.getClientRects().length > 0; }
-
-    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
-    // The hash may name the section itself or anything inside it.
     function hashSection(vis) {
       var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
       while (el && vis.indexOf(el) < 0) el = el.parentElement;
@@ -1205,20 +1096,16 @@ details.ev p { margin: 4px 0 0; }
       var r = el.getBoundingClientRect();
       return r.top < window.innerHeight && r.bottom > 0 ? el : null;
     }
-
-    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    var current, queued = false;
     function update() {
       queued = false;
       var vis = targets.filter(shown), cur = null;
       if (vis.length) {
         cur = vis[0];
         for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
-        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
-        // is on screen, else the last one. Not when the whole page fits.
         var h = document.documentElement.scrollHeight;
         var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
         if (bottom) {
-          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
           var jumped = hashSection(vis);
           cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
         }
@@ -1232,7 +1119,6 @@ details.ev p { margin: 4px 0 0; }
       });
     }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-
     window.addEventListener('hashchange', queue);
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
@@ -1246,7 +1132,6 @@ details.ev p { margin: 4px 0 0; }
     update();
   }
 })();
-
 </script>
 </body>
 </html>
