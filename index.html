@@ -2,214 +2,55 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Starfield Bug-Fix Patches Compared</title>
-<meta name="description" content="Should you install the Unofficial Starfield Patch, the Starfield Community Patch, or neither? A fix-by-fix comparison for PC, Xbox and PlayStation 5 players.">
-<style>
-:root {
-  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
-  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
-  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
-
-
-* { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
-a { color: var(--accent); }
-[hidden] { display: none !important; }
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
-h1 { font-size: 26px; font-weight: 650; }
-h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
-p { margin: 0; }
-li::marker { color: var(--muted); }
-
-
-.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
-.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
-  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
-.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
-.toc li.gap { margin-top: 10px; }
-.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--side-muted); line-height: 1.3; }
-.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
-  text-decoration: none; font-size: 14px; line-height: 1.3; }
-.toc a.sub { padding-left: 20px; }
-.toc a span { color: var(--side-muted); font: 12px var(--mono); }
-.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
-.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
-.toc a.active:hover { background: rgba(255,255,255,.18); }
-.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
-.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
-main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
-  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
-
-
-header p { color: var(--muted); }
-.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
-.lede { font-size: 16px; }
-.byline { font-size: 14px; }
-
-
-section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
-  border-radius: 14px; padding: 16px 18px 18px; }
-section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
-section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat pre code { background: none; }
-.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
-  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
-
-
-section.news { --h: 25; }
-section.mods { --h: 350; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
-  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
-:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
-
-
-footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
-
-
-@media (max-width: 860px) {
-  .layout { display: block; }
-  .toc { position: static; height: auto; padding: 14px 16px; }
-  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
-  .toc li.gap { margin-top: 0; }
-  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
-  .toc a.sub { padding-left: 10px; }
-  h1 { font-size: 28px; }
-  section.cat { padding: 14px 12px 16px; }
-}
-
-
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-
-.menu-toggle { display: block; width: 100%; margin: 0 0 10px; padding: 6px 10px; border: 1px solid var(--side-hover); border-radius: 4px;
-  background: transparent; color: var(--side-muted); font: 13px var(--body); text-align: left; cursor: pointer; }
-.menu-toggle:hover, .menu-toggle:focus-visible { background: var(--side-hover); color: var(--side-text); }
-.menu-show { display: none; justify-self: start; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
-  background: var(--surface); color: var(--fg); font: 13px var(--body); cursor: pointer; }
-.menu-show:hover, .menu-show:focus-visible { border-color: var(--accent); }
-html.nomenu .layout { grid-template-columns: minmax(0, 1fr); }
-html.nomenu .toc { display: none; }
-html.nomenu .menu-show { display: inline-block; }
-@media (max-width: 860px) {
-  .menu-toggle, .menu-show, html.nomenu .menu-show, [data-menu-toggle] { display: none; }
-  html.nomenu .toc { display: block; }
-}
-
-/* Page styles: data frames, filter bars, kind labels and the diagram. */
-.bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 10px; }
-.bar input[type=search] { flex: 1 1 18rem; min-width: 0; font: 15px var(--body); color: var(--fg); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
-.bar label { font-size: 14px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
-.bar select { font: 14px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line);
-  border-radius: 8px; padding: 6px 8px; }
-.bar .shown { font-size: 14px; color: var(--muted); }
-.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.frame table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 14px; }
-.frame th, .frame td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.frame th { font-weight: 600; font-size: 13px; background: var(--panel2); position: sticky; top: 0; }
-.frame tr:last-child td { border-bottom: 0; }
-.frame.tall { max-height: 80vh; overflow: auto; }
-.frame.tall table { table-layout: fixed; min-width: 900px; }
-.c-ver { width: 86px; } .c-area { width: 100px; } .c-what { width: auto; } .c-kind { width: 124px; }
-.c-in { width: 128px; } .c-note { width: 20%; }
-section.cat table { border-collapse: collapse; width: 100%; font-size: 14px; }
-section.cat th, section.cat td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid hsl(var(--h) 25% 70% / .5); }
-.wide { overflow-x: auto; }
-.wide table { min-width: 720px; }
-.dim { color: var(--muted); font-size: 12px; }
-.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
-.k-fix { background: hsl(150 45% 50% / .18); }
-.k-judgment-call { background: hsl(45 90% 55% / .28); }
-.k-text { background: hsl(215 50% 60% / .18); }
-.k-housekeeping, .k-upkeep { background: hsl(0 0% 60% / .18); }
-.k-bethesda-fixed-it, .k-removed-later { background: hsl(280 40% 60% / .18); }
-.verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 12px; margin-top: 12px; }
-.card h3 { margin: 0 0 6px; font-size: 17px; }
-section.cat > h3 { margin: 26px 0 8px; font-size: 18px; }
-.card p { margin: 0; }
-.yes { --h: 150; } .no { --h: 0; } .maybe { --h: 45; }
-figure.diagram { margin: 8px 0 0; }
-figure.diagram svg { width: 100%; height: auto; display: block; }
-/* on a phone the diagram keeps a readable size and scrolls sideways inside its own box */
-figure.diagram .dscroll { overflow-x: auto; max-width: 100%; contain: inline-size; }
-@media (max-width: 700px) { figure.diagram svg { min-width: 640px; } }
-figure.diagram figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
-.d-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
-.d-good { fill: hsl(150 45% 50% / .22); stroke: hsl(150 40% 40%); stroke-width: 1.5; }
-.d-stop { fill: hsl(0 50% 55% / .18); stroke: hsl(0 45% 45%); stroke-width: 1.5; }
-.d-text { fill: var(--fg); font: 14px var(--body); }
-.d-small { fill: var(--muted); font: 13px var(--body); }
-.d-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
-.d-arrow { fill: var(--muted); }
-#method code { overflow-wrap: anywhere; word-break: break-all; }
-details.ev { margin-top: 6px; font-size: 13px; color: var(--muted); }
-details.ev summary { cursor: pointer; }
-details.ev p { margin: 4px 0 0; }
-</style>
+<meta name="description" content="Should you install the Unofficial Starfield Patch, the Starfield Community Patch, or neither?">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-bug-fix-patches/index.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/patches.df08328506.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Sections" data-spy="a.sec" data-spy-line="100"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
   <li><a class="sec" href="#top">Top</a></li>
-  <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
-  <li><a class="sec edge" style="--h: 215" href="#answer">Short answer</a></li>
-  <li><a class="sec edge" style="--h: 260" href="#decide">How to decide</a></li>
-  <li><a class="sec edge" style="--h: 150" href="#proscons">Pros and cons</a></li>
-  <li><a class="sec edge" style="--h: 0" href="#breaks">What each one breaks</a></li>
-  <li><a class="sec edge" style="--h: 190" href="#platforms">PC and consoles</a></li>
-  <li><a class="sec edge" style="--h: 75" href="#standalone">Stand-alone fixes</a></li>
-  <li><a class="sec edge" style="--h: 235" href="#dlc">Expansion patches</a></li>
+  <li class="gap"><a class="sec edge h25" href="#whats-new">What's new</a></li>
+  <li><a class="sec edge h215" href="#answer">Short answer</a></li>
+  <li><a class="sec edge h260" href="#decide">How to decide</a></li>
+  <li><a class="sec edge h150" href="#proscons">Pros and cons</a></li>
+  <li><a class="sec edge h0" href="#breaks">What each one breaks</a></li>
+  <li><a class="sec edge h190" href="#platforms">PC and consoles</a></li>
+  <li><a class="sec edge h75" href="#standalone">Stand-alone fixes</a></li>
+  <li><a class="sec edge h235" href="#dlc">Expansion patches</a></li>
   <li class="grp">The fixes</li>
-  <li><a class="sec edge" style="--h: 100" href="#significant">Most significant fixes <span>10</span></a></li>
-  <li><a class="sec edge" style="--h: 45" href="#judgment">Judgment calls <span>17</span></a></li>
-  <li><a class="sec edge" style="--h: 120" href="#usfp">Unofficial Patch <span>164</span></a></li>
-  <li><a class="sec edge" style="--h: 320" href="#scp">Community Patch <span>466</span></a></li>
-  <li class="gap"><a class="sec edge" style="--h: 297" href="#method">How this was checked</a></li>
+  <li><a class="sec edge h100" href="#significant">Most significant fixes <span>10</span></a></li>
+  <li><a class="sec edge h45" href="#judgment">Judgment calls <span>17</span></a></li>
+  <li><a class="sec edge h120" href="#usfp">Unofficial Patch <span>164</span></a></li>
+  <li><a class="sec edge h320" href="#scp">Community Patch <span>466</span></a></li>
+  <li class="gap"><a class="sec edge h297" href="#method">How this was checked</a></li>
+  <li><a class="sec edge h280" href="#credits">Credits and license</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244.0 &middot; 164 Unofficial Patch entries &middot; 466 Community Patch entries &middot; built 2026-12-12</p>
-  <h1>Starfield Bug-Fix Patches Compared</h1>
+  <p class="eyebrow">Starfield 1.16.244.0 &middot; 164 Unofficial Patch entries &middot; 466 Community Patch entries &middot; built 2026-12-17</p>
+  <div class="titlebar"><h1>Starfield Bug-Fix Patches Compared</h1></div>
   <p class="lede">This page compares the two community bug-fix patches for Starfield, the Unofficial Starfield Patch and the Starfield Community Patch. It lists what every fix changes and what each patch breaks on game version 1.16.244. It also marks which changes we class as matters of taste and explains what that means for PC, Xbox and PlayStation 5 players at the end of 2026.</p>
-  <p class="byline">By <a href="https://github.com/taosecurity">Richard Bejtlich</a> &middot; <a href="https://www.youtube.com/@RichardBejtlich">Richard Presents Starfield Essentials</a> on YouTube</p>
-  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
 </header>
 
-<section id="richards-mods" class="cat mods" style="--h: 350">
+<section id="richards-mods" class="cat mods h350">
   <h2>Richard is modding</h2>
   <ul>
     <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-12.</strong> Looked closer at the Community Patch quest fixes the game still needs. Back to the Grind turned out not to be a bug on the current game, Doctor&#x27;s Orders and Family Reunion are now marked not confirmed, and Access is Key is now a smaller, disputed bug. Several Evidence boxes say more about the cause.</li><li><strong>2026-12-11.</strong> Checked the Community Patch&#x27;s quest fixes against game version 1.16.244 and listed the ones the game still needs and the Unofficial Patch lacks. Added a stand-alone fix for the Community Patch&#x27;s weapons.</li><li><strong>2026-12-08.</strong> Initial release.</li></ul></section>
 
-<section id="news" class="cat news" style="--h: 25">
-  <h2>What's new</h2>
-  <ul>
-<li><strong>2026-12-12.</strong> Looked closer at the Community Patch quest fixes the game still needs. Back to the Grind turned out not to be a bug on the current game, Doctor&#x27;s Orders and Family Reunion are now marked not confirmed, and Access is Key is now a smaller, disputed bug. Several Evidence boxes say more about the cause.</li>
-<li><strong>2026-12-11.</strong> Checked the Community Patch&#x27;s quest fixes against game version 1.16.244 and listed the ones the game still needs and the Unofficial Patch lacks. Added a stand-alone fix for the Community Patch&#x27;s weapons.</li>
-<li><strong>2026-12-08.</strong> Initial release.</li>
-  </ul>
-</section>
-
-<section id="answer" class="cat" style="--h: 215">
+<div class="lead"><section id="answer" class="cat h215">
   <h2>Short answer</h2>
   <ul>
     <li>The Unofficial Starfield Patch 1.1.0 (2026-06-11) is the patch to install if you want one. It is built for game version 1.16.244, and it passed a full plugin check with no errors. Its Creations listing offers it for PC, Xbox and PlayStation.</li>
@@ -226,7 +67,7 @@ details.ev p { margin: 4px 0 0; }
   </div>
 </section>
 
-<section id="decide" class="cat" style="--h: 260">
+<section id="decide" class="cat h260">
   <h2>How to decide</h2>
   <p>The diagram below shows the decision. Start at the top and follow your answers.</p>
   <figure class="diagram">
@@ -260,7 +101,7 @@ details.ev p { margin: 4px 0 0; }
   </figure>
 </section>
 
-<section id="proscons" class="cat" style="--h: 150">
+<section id="proscons" class="cat h150">
   <h2>Pros and cons</h2>
   <div class="wide"><table>
     <tr><th>Patch</th><th>Pros</th><th>Cons</th></tr>
@@ -343,7 +184,7 @@ details.ev p { margin: 4px 0 0; }
   </ul>
 </section>
 
-<section id="breaks" class="cat" style="--h: 0">
+<section id="breaks" class="cat h0">
   <h2>What each one breaks</h2>
   <p>Each row says how it was found. "Proven" means a record or script comparison against the 1.16.244 game files shows it. Each Evidence box names the records, most give a command that repeats the check, and xEdit (SF1Edit) can show the same records. The commands need <a href="https://github.com/taosecurity/sf-mod-check">sf-mod-check</a> (its page says how to install it), a Starfield install on PC and the patch's plugin in the game's Data folder. Nothing here was tested in a running game, so the effect column says what is likely.</p>
   <p>Any patch's copy of a record is a snapshot of the game when the patch was made. When Bethesda later changes that record, the older copy still wins and quietly puts the old version back until the patch is updated. That is what the first three rows describe. It is the upkeep every bug-fix patch faces, and the Community Patch kept up with it while it was active.</p>
@@ -359,7 +200,7 @@ details.ev p { margin: 4px 0 0; }
   <p>We checked three more changes and don't count them as breaks. The Community Patch's edit of the UC Vanguard quest UC08 points at 8 records that no longer exist. The game's own copy of UC08 points at the same records, so the patch inherits that problem rather than causing it.<details class="ev"><summary>Evidence</summary><p>The Community Patch&#x27;s plugin check fails with 9 errors. Eight are on UC08 [2062C3] (&quot;Hostile Intelligence&quot;) and one is on RAD02 [29EF60] (&quot;A Light in the Darkness&quot;). All 9 are script properties on the quests&#x27; fragment scripts that point at FormIDs no official plugin has. They are 44192C, 44193A, 441967, 44196C, 44196F, 441975, 441991 and 441995 on UC08 and 08CCBF on RAD02. The game&#x27;s own copies of UC08 and RAD02 point the same properties at the same missing FormIDs. All 184 UC08 properties and all 5 RAD02 properties match by name. So the Community Patch carries the game&#x27;s broken links over unchanged rather than adding them. The Unofficial Patch doesn&#x27;t edit UC08 or RAD02, so its check never meets these game errors. To repeat, run sf-mod-check check StarfieldCommunityPatch.esm. Then run sf-mod-check find 2062C3:Starfield.esm --full to see the game&#x27;s own copy.</p></details> It sets the magazine size of 8 ship weapons to 0. Its changelog explains these as fixes that make the weapons recharge smoothly or fire at the rate their power setting gives.<details class="ev"><summary>Evidence</summary><p>The Community Patch sets the magazine size (AmmoCapacity) to 0 on 8 ship weapons. The game&#x27;s values are 20 on the Marauder 115N turret [025FB6], 1 on the four EMP suppressors ([2184A6], [2184A7], [2184B7] and [2184C1]), 20 on the Disruptor 3320 turret [14A8CD], 30 on the Obliterator 250MeV turret [025FB4] and 20 on the KE-42 turret [14A8D5]. The changelog explains every one as a deliberate fix. Version 0.0.1 (2023-10-25) sets the four EMP suppressors&#x27; magazine size to 0 so they recharge smoothly on the HUD. It sets the Disruptor 3320, Marauder 115N and Obliterator 250MeV to 0 so they fire at the rate their power setting gives instead of at full rate until the magazine runs out. Version 0.0.6 (2023-12-15) fixes the KE-42&#x27;s &quot;incorrect ammo capacity&quot;. The game still has the old values on 1.16.244. For comparison, 105 of the game&#x27;s 166 ship weapons have a nonzero magazine. The Unofficial Patch doesn&#x27;t edit these 8 weapons. To repeat, run sf-mod-check find 2184C1:Starfield.esm --plugin StarfieldCommunityPatch.esm --versions.</p></details> It also removes one Sam and Sarah conversation from an official Story Manager node, which is a documented fix. The Unofficial Patch edits 9 such nodes itself. Either patch can conflict with another mod that edits the same node.<details class="ev"><summary>Evidence</summary><p>The node is CompanionConversationsQuests [3E9710], a Story Manager quest node in Starfield.esm. The Community Patch&#x27;s copy removes one quest from its list: COM_Companion_SamCoe_Convo_SarahMorgan03 [0DF319] (&quot;Sam Coe / Sarah Morgan Conversation 03&quot;). The changelog documents this as a 1.0.0 fix (issue 1159). It says 24 ambient conversations between the four Constellation companions should now work for the whole playthrough. Terran Armada (SFBGS050.esm) also has a copy of the node that is identical to Starfield.esm&#x27;s. So nothing official is lost when the Community Patch&#x27;s copy wins. Any other mod that edits this node conflicts with it. The Unofficial Patch&#x27;s plugin check warns that it edits 9 other official Story Manager nodes, among them NewAtlantisConversationsNode [051BEC], LodgeConversations [016760] and COM_CoraConverationsBranch [187A20]. To repeat, run sf-mod-check find 3E9710:Starfield.esm --plugin StarfieldCommunityPatch.esm --versions.</p></details></p>
 </section>
 
-<section id="platforms" class="cat" style="--h: 190">
+<section id="platforms" class="cat h190">
   <h2>PC and consoles</h2>
   <p>Consoles can only use mods from Bethesda's in-game Creations menu. Both patches are plain plugin files with no PC-only script extender, so platform support comes down to where each one is listed. The table's Creations and console entries come from each patch's Creations listing on Bethesda.net. Its Nexus Mods entries come from each patch's Nexus page. Both were checked on 2026-12-08.</p>
   <div class="wide"><table>
@@ -381,7 +222,7 @@ details.ev p { margin: 4px 0 0; }
   </ul>
 </section>
 
-<section id="standalone" class="cat" style="--h: 75">
+<section id="standalone" class="cat h75">
   <h2>Other options: stand-alone fixes</h2>
   <p>A big patch is not the only way to fix bugs. Many small mods each fix one problem or one kind of problem. Some players use them instead of a big patch, and others use them alongside one.</p>
   <p>Why players may want individual fixes:</p>
@@ -414,7 +255,7 @@ details.ev p { margin: 4px 0 0; }
   <p>These are examples, not a checked list. Read each mod's page for its version, platforms and requirements.</p>
 </section>
 
-<section id="dlc" class="cat" style="--h: 235">
+<section id="dlc" class="cat h235">
   <h2>The Shattered Space and Terran Armada patches</h2>
   <p>The Unofficial Patch team also makes a patch for each paid expansion. Each one needs its expansion. Both load right after the Unofficial Starfield Patch, with the Shattered Space patch first. Every entry in each patch's version history was checked against game version 1.16.244 on 2026-12-08, in the same way as the rest of this page. The commands in the Evidence boxes need sf-mod-check (see <a href="#method">How this was checked</a>) and the patch's plugin in your game's Data folder. Bug numbers in the Evidence boxes are the ones each patch's version history gives. Most Evidence boxes have a command that repeats the check. "Yes, log only" means the problem is still in the game data, and a problem of this kind normally only writes a warning to the script log, which players don't see. We did not check the log in the game. "Unknown (judgment call)" means the game data cannot show what Bethesda intended.</p>
 <h3>Unofficial Shattered Space Patch 1.0.4 (2026-04-08)</h3>
@@ -1169,7 +1010,7 @@ details.ev p { margin: 4px 0 0; }
   </table></div>
 </section>
 
-<section id="method" class="cat" style="--h: 297">
+<section id="method" class="cat h297">
   <h2>How this was checked</h2>
   <ul>
     <li>The game was the Steam release, version 1.16.244.</li>
@@ -1194,118 +1035,22 @@ details.ev p { margin: 4px 0 0; }
     <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
   </details>
 </section>
+<section class="cat h280" id="credits"><h2>Credits and license</h2>
+<p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The patches and mods named here belong to their own authors.</p>
+<p>The source is at <a href="https://github.com/taosecurity/starfield-bug-fix-patches">github.com/taosecurity/starfield-bug-fix-patches</a>.</p>
+</section></div>
+
 
 <footer>
-  <p><a href="https://github.com/taosecurity">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich">youtube.com/@RichardBejtlich</a>.</p>
-  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The patches and mods named here belong to their own authors.</p>
-  <p>The source is at <a href="https://github.com/taosecurity/starfield-bug-fix-patches">github.com/taosecurity/starfield-bug-fix-patches</a>.</p>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-bug-fix-patches" target="_blank" rel="noopener">github.com/taosecurity/starfield-bug-fix-patches</a>.</p>
 </footer>
 </main>
 </div>
-<script>
-(function () {
-  document.querySelectorAll('.bar[data-table]').forEach(function (bar) {
-    var table = document.getElementById(bar.getAttribute('data-table'));
-    if (!table) return;
-    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-    // each row's text, lowercased once (the Evidence folds are included, so the placeholder says so)
-    var text = rows.map(function (tr) { return tr.textContent.toLowerCase(); });
-    var box = bar.querySelector('input[type=search]');
-    var selects = bar.querySelectorAll('select[data-filter]');
-    var shown = bar.querySelector('.shown');
-    function apply() {
-      var q = box.value.trim().toLowerCase();
-      var n = 0;
-      rows.forEach(function (tr, i) {
-        var ok = !q || text[i].indexOf(q) !== -1;
-        selects.forEach(function (s) {
-          if (ok && s.value && tr.getAttribute('data-' + s.getAttribute('data-filter')) !== s.value) ok = false;
-        });
-        tr.hidden = !ok;
-        if (ok) n++;
-      });
-      shown.textContent = n + ' of ' + rows.length + ' shown';
-    }
-    box.addEventListener('input', apply);
-    selects.forEach(function (s) { s.addEventListener('change', apply); });
-    // a page restored from the back-forward cache keeps the form values, so filter again
-    window.addEventListener('pageshow', apply);
-    apply();
-  });
-})();
-</script>
-<script>
-(function () {
-  'use strict';
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  function start() {
-    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
-    if (!menu) return;
-    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
-    var line = parseFloat(menu.getAttribute('data-spy-line'));
-    if (!(line >= 0)) line = 100;
-    var found;
-    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }
-    function byId(raw) {
-      var el = document.getElementById(raw);
-      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
-      return el;
-    }
-    var pairs = [], targets = [];
-    found.forEach(function (a) {
-      var href = a.getAttribute('href') || '';
-      if (href.charAt(0) !== '#' || href.length < 2) return;
-      var t = byId(href.slice(1));
-      if (!t) return;
-      pairs.push({ a: a, t: t });
-      if (targets.indexOf(t) < 0) targets.push(t);
-    });
-    if (!targets.length) return;
-    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
-    function shown(t) { return t.getClientRects().length > 0; }
-    function hashSection(vis) {
-      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
-      while (el && vis.indexOf(el) < 0) el = el.parentElement;
-      if (!el) return null;
-      var r = el.getBoundingClientRect();
-      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
-    }
-    var current, queued = false;
-    function update() {
-      queued = false;
-      var vis = targets.filter(shown), cur = null;
-      if (vis.length) {
-        cur = vis[0];
-        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
-        var h = document.documentElement.scrollHeight;
-        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
-        if (bottom) {
-          var jumped = hashSection(vis);
-          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
-        }
-      }
-      if (cur === current) return;
-      current = cur;
-      pairs.forEach(function (p) {
-        var on = p.t === cur;
-        p.a.classList.toggle('active', on);
-        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
-      });
-    }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-    window.addEventListener('hashchange', queue);
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('load', queue);
-    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
-    if ('MutationObserver' in window) {
-      var mo = new MutationObserver(queue);
-      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
-    }
-    window.houseSpy = { refresh: queue };
-    update();
-  }
-})();
-</script>
+<script src="assets/kit.063303c34e.js"></script>
+<script src="assets/patches.c035e4dfd2.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
 </body>
 </html>
